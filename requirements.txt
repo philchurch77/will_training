@@ -2,7 +2,7 @@
 #    uv export --no-dev --no-hashes --no-emit-project --format requirements-txt
 asgiref==3.12.1
     # via django
-django==5.2.17
+django==5.2.20
     # via will-training
 gunicorn==26.0.0
     # via will-training

@@ -1,0 +1,25 @@
+# Weekly check of requirements.txt against known vulnerabilities (pip-audit).
+# A failed run means a pinned package has a published advisory: GitHub emails you.
+name: Security audit
+
+on:
+  push:
+    branches: [main]
+    paths: ["requirements*.txt", ".github/workflows/security-audit.yml"]
+  schedule:
+    - cron: "0 7 * * 1"   # Mondays 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt --desc on

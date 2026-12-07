@@ -1,0 +1,26 @@
+# Dependabot: weekly dependency PRs plus security alerts.
+# Render installs requirements.txt (exported from uv.lock); after merging a
+# bump, refresh the lock with `uv lock` so the two agree.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/London"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Stays on the 5.2 LTS (pyproject.toml pins django<6.0).
+      - dependency-name: "django"
+        update-types: ["version-update:semver-minor"]
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
